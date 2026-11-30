@@ -53,7 +53,7 @@
 
         <!-- Сообщение об ошибке -->
         <TextBlock Grid.Row="5" Text="{Binding ErrorMessage}" Foreground="Red" FontSize="13"
-           HorizontalAlignment="Center" VerticalAlignment="Center">
+                   HorizontalAlignment="Center" VerticalAlignment="Center">
             <TextBlock.Style>
                 <Style TargetType="TextBlock">
                     <Setter Property="Visibility" Value="Collapsed"/>
@@ -65,6 +65,7 @@
                 </Style>
             </TextBlock.Style>
         </TextBlock>
+
         <!-- Кнопка Войти -->
         <Button Grid.Row="6" Content="Войти" Command="{Binding LoginCommand}"
                 Background="#0078D7" Foreground="White" FontSize="16" FontWeight="Bold"

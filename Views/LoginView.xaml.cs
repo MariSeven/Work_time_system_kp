@@ -9,6 +9,11 @@ namespace Work_time_system.Views
         public LoginView()
         {
             InitializeComponent();
+
+            if (DataContext is LoginViewModel vm)
+            {
+                vm.ClearPasswordRequested += () => PasswordBox.Clear();
+            }
         }
 
         private void PasswordBox_PasswordChanged(object sender, RoutedEventArgs e)

@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using Work_time_system.Commands;
@@ -14,29 +15,50 @@ namespace Work_time_system.ViewModels
         private string _password;
         private string _errorMessage;
         private bool _isErrorVisible;
+        private bool _suppressHideError;  // ← НОВЫЙ ФЛАГ
+
+        public event Action ClearPasswordRequested;
 
         public string Login
         {
             get => _login;
-            set { _login = value; OnPropertyChanged(); HideError(); }
+            set
+            {
+                _login = value;
+                OnPropertyChanged();
+                HideError();
+            }
         }
 
         public string Password
         {
             get => _password;
-            set { _password = value; OnPropertyChanged(); HideError(); }
+            set
+            {
+                _password = value;
+                OnPropertyChanged();
+                HideError();
+            }
         }
 
         public string ErrorMessage
         {
             get => _errorMessage;
-            set { _errorMessage = value; OnPropertyChanged(); }
+            set
+            {
+                _errorMessage = value;
+                OnPropertyChanged();
+            }
         }
 
         public bool IsErrorVisible
         {
             get => _isErrorVisible;
-            set { _isErrorVisible = value; OnPropertyChanged(); }
+            set
+            {
+                _isErrorVisible = value;
+                OnPropertyChanged();
+            }
         }
 
         public ICommand LoginCommand { get; }
@@ -46,10 +68,14 @@ namespace Work_time_system.ViewModels
             _userService = new UserService();
             LoginCommand = new RelayCommand(ExecuteLogin);
             IsErrorVisible = false;
+            ErrorMessage = string.Empty;
         }
 
         private void HideError()
         {
+            // Если флаг установлен — не скрываем ошибку
+            if (_suppressHideError) return;
+
             if (IsErrorVisible)
             {
                 IsErrorVisible = false;
@@ -69,10 +95,17 @@ namespace Work_time_system.ViewModels
             }
             else
             {
+                // Включаем флаг — HideError() не будет срабатывать
+                _suppressHideError = true;
+
                 ErrorMessage = "Неверный логин или пароль";
-                IsErrorVisible = true;  // ← Это должно сработать
+                IsErrorVisible = true;
                 Login = string.Empty;
-                Password = string.Empty;
+
+                ClearPasswordRequested?.Invoke();
+
+                // Выключаем флаг
+                _suppressHideError = false;
             }
         }
     }
