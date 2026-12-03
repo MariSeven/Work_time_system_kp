@@ -36,76 +36,54 @@
                 <TextBlock Text="{Binding CurrentUser.Role}" FontSize="14" 
                            Foreground="#0078D7" Margin="0,0,0,30"/>
 
-                <!-- Кнопки меню (в столбик) -->
-                <Button Content="Главная" Margin="0,5" Height="45" FontSize="14" FontWeight="Bold"
-                        Command="{Binding NavigateCommand}" CommandParameter="Главная"
-                        Background="#0078D7" Foreground="White" Cursor="Hand" BorderThickness="0">
-                    <Button.Style>
-                        <Style TargetType="Button">
-                            <Setter Property="Template">
-                                <Setter.Value>
-                                    <ControlTemplate TargetType="Button">
-                                        <Border Background="{TemplateBinding Background}" CornerRadius="5" Padding="10">
-                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                        </Border>
-                                    </ControlTemplate>
-                                </Setter.Value>
-                            </Setter>
-                            <Style.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter Property="Background" Value="#005A9E"/>
-                                </Trigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
-                </Button>
-
-                <Button Content="Мой профиль" Margin="0,5" Height="45" FontSize="14" FontWeight="Bold"
-                        Command="{Binding NavigateCommand}" CommandParameter="Мой профиль"
-                        Background="#0078D7" Foreground="White" Cursor="Hand" BorderThickness="0">
-                    <Button.Style>
-                        <Style TargetType="Button">
-                            <Setter Property="Template">
-                                <Setter.Value>
-                                    <ControlTemplate TargetType="Button">
-                                        <Border Background="{TemplateBinding Background}" CornerRadius="5" Padding="10">
-                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                        </Border>
-                                    </ControlTemplate>
-                                </Setter.Value>
-                            </Setter>
-                            <Style.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter Property="Background" Value="#005A9E"/>
-                                </Trigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
-                </Button>
-
-                <!-- Кнопка выхода (красная, внизу) -->
-                <Button Content="Выйти" Margin="0,30,0,0" Height="45" FontSize="14" FontWeight="Bold"
-                        Command="{Binding LogoutCommand}"
-                        Background="#DC3545" Foreground="White" Cursor="Hand" BorderThickness="0">
-                    <Button.Style>
-                        <Style TargetType="Button">
-                            <Setter Property="Template">
-                                <Setter.Value>
-                                    <ControlTemplate TargetType="Button">
-                                        <Border Background="{TemplateBinding Background}" CornerRadius="5" Padding="10">
-                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                        </Border>
-                                    </ControlTemplate>
-                                </Setter.Value>
-                            </Setter>
-                            <Style.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter Property="Background" Value="#C82333"/>
-                                </Trigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
-                </Button>
+                <!-- Динамическое меню -->
+                <ItemsControl ItemsSource="{Binding MenuItems}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Content="{Binding Title}" 
+                                    Margin="0,5" Height="45" FontSize="14" FontWeight="Bold"
+                                    Command="{Binding Command}" 
+                                    CommandParameter="{Binding CommandParameter}"
+                                    Cursor="Hand" BorderThickness="0">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <!-- По умолчанию синяя кнопка -->
+                                        <Setter Property="Background" Value="#0078D7"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="{TemplateBinding Background}" 
+                                                            CornerRadius="5" Padding="10">
+                                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                                          VerticalAlignment="Center"/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#005A9E"/>
+                                            </Trigger>
+                                            <!-- Если это кнопка выхода — красная -->
+                                            <DataTrigger Binding="{Binding IsLogout}" Value="True">
+                                                <Setter Property="Background" Value="#DC3545"/>
+                                                <Setter Property="Margin" Value="0,30,0,0"/>
+                                            </DataTrigger>
+                                            <MultiTrigger>
+                                                <MultiTrigger.Conditions>
+                                                    <Condition Property="IsMouseOver" Value="True"/>
+                                                    <Condition Property="Tag" Value="Logout"/>
+                                                </MultiTrigger.Conditions>
+                                                <Setter Property="Background" Value="#C82333"/>
+                                            </MultiTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
             </StackPanel>
         </Border>
     </Grid>
