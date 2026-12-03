@@ -1,0 +1,112 @@
+﻿<Window x:Class="Work_time_system.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Work_time_system.ViewModels"
+        Title="Система учета рабочего времени" Height="600" Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.DataContext>
+        <vm:MainViewModel />
+    </Window.DataContext>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="280"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ЛЕВАЯ ЧАСТЬ: Рабочая область -->
+        <Border Grid.Column="0" Background="White" Margin="20" CornerRadius="5" 
+                BorderBrush="#EEEEEE" BorderThickness="1">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="{Binding PageTitle}" FontSize="28" FontWeight="Bold" 
+                           Foreground="#333333" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                <TextBlock Text="Выберите действие в меню справа" FontSize="16" 
+                           Foreground="#888888" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ПРАВАЯ ЧАСТЬ: Навигация -->
+        <Border Grid.Column="1" Background="#F8F9FA" Padding="20" 
+                BorderBrush="#EEEEEE" BorderThickness="1,0,0,0">
+            <StackPanel>
+                <!-- Информация о пользователе -->
+                <TextBlock Text="{Binding CurrentUser.FullName}" FontSize="18" FontWeight="Bold" 
+                           Foreground="#222222" TextWrapping="Wrap" Margin="0,0,0,5"/>
+                <TextBlock Text="{Binding CurrentUser.Role}" FontSize="14" 
+                           Foreground="#0078D7" Margin="0,0,0,30"/>
+
+                <!-- Кнопки меню (в столбик) -->
+                <Button Content="Главная" Margin="0,5" Height="45" FontSize="14" FontWeight="Bold"
+                        Command="{Binding NavigateCommand}" CommandParameter="Главная"
+                        Background="#0078D7" Foreground="White" Cursor="Hand" BorderThickness="0">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" CornerRadius="5" Padding="10">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#005A9E"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <Button Content="Мой профиль" Margin="0,5" Height="45" FontSize="14" FontWeight="Bold"
+                        Command="{Binding NavigateCommand}" CommandParameter="Мой профиль"
+                        Background="#0078D7" Foreground="White" Cursor="Hand" BorderThickness="0">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" CornerRadius="5" Padding="10">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#005A9E"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <!-- Кнопка выхода (красная, внизу) -->
+                <Button Content="Выйти" Margin="0,30,0,0" Height="45" FontSize="14" FontWeight="Bold"
+                        Command="{Binding LogoutCommand}"
+                        Background="#DC3545" Foreground="White" Cursor="Hand" BorderThickness="0">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" CornerRadius="5" Padding="10">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#C82333"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

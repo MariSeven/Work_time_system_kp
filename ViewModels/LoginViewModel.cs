@@ -5,6 +5,7 @@ using System.Windows.Input;
 using Work_time_system.Commands;
 using Work_time_system.Models;
 using Work_time_system.Services;
+using Work_time_system.Views;
 
 namespace Work_time_system.ViewModels
 {
@@ -90,21 +91,27 @@ namespace Work_time_system.ViewModels
 
             if (user != null)
             {
-                MessageBox.Show($"Добро пожаловать, {user.FullName}!\nРоль: {user.Role}",
-                    "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                // Сохраняем пользователя в сессию
+                Services.UserSession.CurrentUser = user;
+
+                // Открываем главное окно
+                var mainWindow = new Views.MainWindow();
+                mainWindow.Show();
+
+                // Закрываем окно авторизации (находим его через Application.Current.Windows)
+                var loginWindow = System.Windows.Application.Current.Windows
+                    .Cast<Window>()
+                    .FirstOrDefault(w => w is LoginView);
+                loginWindow?.Close();
             }
             else
             {
-                // Включаем флаг — HideError() не будет срабатывать
                 _suppressHideError = true;
-
                 ErrorMessage = "Неверный логин или пароль";
                 IsErrorVisible = true;
                 Login = string.Empty;
 
                 ClearPasswordRequested?.Invoke();
-
-                // Выключаем флаг
                 _suppressHideError = false;
             }
         }

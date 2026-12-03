@@ -14,11 +14,77 @@ namespace Work_time_system.Services
             if (!File.Exists(_filePath))
             {
                 var defaultUsers = new List<User>
-                {
-                    new User { Id = 1, Login = "admin", Password = "admin123", FullName = "Администратор", Role = UserRole.Admin, DepartmentId = 0 },
-                    new User { Id = 2, Login = "hr", Password = "hr123", FullName = "Иванов И.И.", Role = UserRole.HR, DepartmentId = 0 },
-                    new User { Id = 3, Login = "emp", Password = "emp123", FullName = "Петров П.П.", Role = UserRole.Employee, DepartmentId = 1 }
-                };
+        {
+            // 1. Системный администратор
+            new User {
+                Id = 1,
+                Login = "admin",
+                Password = "admin123",
+                FullName = "Администратор Системы",
+                Role = UserRole.Admin,
+                DepartmentId = 0
+            },
+
+            // 2. HR-специалист
+            new User {
+                Id = 2,
+                Login = "hr",
+                Password = "hr123",
+                FullName = "Отдел кадров",
+                Role = UserRole.HR,
+                DepartmentId = 0
+            },
+
+            // 3. Руководитель организации
+            new User {
+                Id = 3,
+                Login = "director",
+                Password = "dir123",
+                FullName = "Директор",
+                Role = UserRole.OrganizationHead,
+                DepartmentId = 0
+            },
+
+            // 4. Начальник отдела (Отдел разработки, DepartmentId = 1)
+            new User {
+                Id = 4,
+                Login = "head_dev",
+                Password = "head123",
+                FullName = "Руководитель отдела_1",
+                Role = UserRole.DepartmentHead,
+                DepartmentId = 1
+            },
+
+            // 5. Сотрудник отдела (Отдел разработки, DepartmentId = 1)
+            new User {
+                Id = 5,
+                Login = "emp1",
+                Password = "emp123",
+                FullName = "Сотрудник_1_1",
+                Role = UserRole.Employee,
+                DepartmentId = 1
+            },
+
+            // 6. Ещё один сотрудник того же отдела (для тестов начальника)
+            new User {
+                Id = 6,
+                Login = "emp2",
+                Password = "emp123",
+                FullName = "Сотрудник_1_2",
+                Role = UserRole.Employee,
+                DepartmentId = 1
+            },
+
+            // 7. Сотрудник другого отдела (Отдел продаж, DepartmentId = 2)
+            new User {
+                Id = 7,
+                Login = "emp3",
+                Password = "emp123",
+                FullName = "Сотрудник_2_1",
+                Role = UserRole.Employee,
+                DepartmentId = 2
+            }
+        };
                 SaveUsers(defaultUsers);
                 return defaultUsers;
             }
