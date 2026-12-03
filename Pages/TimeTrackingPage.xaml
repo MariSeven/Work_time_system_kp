@@ -1,0 +1,164 @@
+﻿<UserControl x:Class="Work_time_system.Pages.TimeTrackingPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Work_time_system.ViewModels"
+             xmlns:utils="clr-namespace:Work_time_system.Utils">
+
+    <UserControl.DataContext>
+        <vm:TimeTrackingViewModel />
+    </UserControl.DataContext>
+
+    <UserControl.Resources>
+        <utils:NullableDateTimeConverter x:Key="NullableDateConverter"/>
+    </UserControl.Resources>
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" Text="Отметки времени" FontSize="24" FontWeight="Bold" 
+                   Foreground="#333333"/>
+
+        <!-- Кнопки действий -->
+        <WrapPanel Grid.Row="2" HorizontalAlignment="Right" Margin="0,0,0,10">
+            <Button Content="Начать работу" Width="160" Height="50" Margin="0,0,10,0"
+            Background="#28A745" Foreground="White" FontSize="14" FontWeight="Bold"
+            Command="{Binding StartWorkCommand}" IsEnabled="{Binding CanStartWork}"
+            Cursor="Hand" BorderThickness="0">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="5" Padding="10">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#218838"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#6C757D"/>
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+            <Button Content="Начать перерыв" Width="160" Height="50" Margin="0,0,10,0"
+            Background="#FFC107" Foreground="Black" FontSize="14" FontWeight="Bold"
+            Command="{Binding StartBreakCommand}" IsEnabled="{Binding CanStartBreak}"
+            Cursor="Hand" BorderThickness="0">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="5" Padding="10">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#E0A800"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#6C757D"/>
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+            <Button Content="Завершить перерыв" Width="160" Height="50" Margin="0,0,10,0"
+            Background="#17A2B8" Foreground="White" FontSize="14" FontWeight="Bold"
+            Command="{Binding EndBreakCommand}" IsEnabled="{Binding CanEndBreak}"
+            Cursor="Hand" BorderThickness="0">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="5" Padding="10">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#138496"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#6C757D"/>
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+            <Button Content="Завершить работу" Width="160" Height="50"
+            Background="#DC3545" Foreground="White" FontSize="14" FontWeight="Bold"
+            Command="{Binding EndWorkCommand}" IsEnabled="{Binding CanEndWork}"
+            Cursor="Hand" BorderThickness="0">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="5" Padding="10">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#C82333"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#6C757D"/>
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+        </WrapPanel>
+
+        <!-- Статус -->
+        <TextBlock Grid.Row="3" Text="{Binding StatusMessage}" FontSize="16" 
+                   Foreground="#0078D7" HorizontalAlignment="Left"/>
+
+        <!-- Таблица отметок -->
+        <Border Grid.Row="4" Background="White" BorderBrush="#EEEEEE" BorderThickness="1" CornerRadius="5">
+            <DataGrid ItemsSource="{Binding Records}" AutoGenerateColumns="False" 
+                      HeadersVisibility="Column" GridLinesVisibility="Horizontal" 
+                      BorderThickness="0" FontSize="14" RowHeight="35" 
+                      CanUserAddRows="False" IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Дата" Width="120" Binding="{Binding Date, StringFormat=dd.MM.yyyy}"/>
+                    <DataGridTextColumn Header="Начало" Width="100" Binding="{Binding StartTime, StringFormat=HH:mm}"/>
+                    <DataGridTextColumn Header="Конец" Width="100" Binding="{Binding EndTime, StringFormat=HH:mm}"/>
+                    <DataGridTextColumn Header="Перерыв" Width="100" Binding="{Binding BreakStart, Converter={StaticResource NullableDateConverter}}"/>
+                    <DataGridTextColumn Header="Отработано часов" Width="150" Binding="{Binding HoursWorked, StringFormat=F2}"/>
+                    <DataGridTextColumn Header="Статус" Width="120" Binding="{Binding Status}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

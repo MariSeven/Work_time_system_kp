@@ -15,15 +15,10 @@
             <ColumnDefinition Width="280"/>
         </Grid.ColumnDefinitions>
 
-        <!-- ЛЕВАЯ ЧАСТЬ: Рабочая область -->
+        <!-- ЛЕВАЯ ЧАСТЬ: Рабочая область (динамический контент) -->
         <Border Grid.Column="0" Background="White" Margin="20" CornerRadius="5" 
-                BorderBrush="#EEEEEE" BorderThickness="1">
-            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                <TextBlock Text="{Binding PageTitle}" FontSize="28" FontWeight="Bold" 
-                           Foreground="#333333" HorizontalAlignment="Center" Margin="0,0,0,10"/>
-                <TextBlock Text="Выберите действие в меню справа" FontSize="16" 
-                           Foreground="#888888" HorizontalAlignment="Center"/>
-            </StackPanel>
+        BorderBrush="#EEEEEE" BorderThickness="1">
+            <ContentControl Content="{Binding CurrentPage}"/>
         </Border>
 
         <!-- ПРАВАЯ ЧАСТЬ: Навигация -->
