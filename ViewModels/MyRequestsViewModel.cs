@@ -53,6 +53,7 @@ namespace Work_time_system.ViewModels
 
         private void LoadData()
         {
+            if (UserSession.CurrentUser == null) return;
             MyRequests.Clear();
             foreach (var req in _service.GetMyRequests(UserSession.CurrentUser.Id))
                 MyRequests.Add(req);

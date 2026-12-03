@@ -87,7 +87,7 @@ namespace Work_time_system.ViewModels
         private void ExecuteLogin(object parameter)
         {
             var users = _userService.LoadUsers();
-            var user = users.FirstOrDefault(u => u.Login == Login && u.Password == Password);
+            var user = users.FirstOrDefault(u => u.Login == Login && u.Password == Password && u.IsActive);
 
             if (user != null)
             {
@@ -103,6 +103,14 @@ namespace Work_time_system.ViewModels
                     .Cast<Window>()
                     .FirstOrDefault(w => w is LoginView);
                 loginWindow?.Close();
+                // Внутри if (user != null), перед открытием главного окна:
+                var logService = new Services.LogService();
+                logService.AddLog(new Models.SystemLog
+                {
+                    UserLogin = user.Login,
+                    Action = "Вход в систему",
+                    Details = $"Успешная авторизация. Роль: {user.Role}"
+                });
             }
             else
             {

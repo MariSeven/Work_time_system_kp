@@ -1,0 +1,72 @@
+[
+  {
+    "Id": 1,
+    "Login": "admin",
+    "Password": "admin123",
+    "FullName": "\u0410\u0434\u043C\u0438\u043D\u0438\u0441\u0442\u0440\u0430\u0442\u043E\u0440 \u0421\u0438\u0441\u0442\u0435\u043C\u044B",
+    "Role": 4,
+    "DepartmentId": 0,
+    "IsActive": true,
+    "StatusText": "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"
+  },
+  {
+    "Id": 2,
+    "Login": "hr",
+    "Password": "hr123",
+    "FullName": "\u041E\u0442\u0434\u0435\u043B \u043A\u0430\u0434\u0440\u043E\u0432",
+    "Role": 2,
+    "DepartmentId": 0,
+    "IsActive": true,
+    "StatusText": "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"
+  },
+  {
+    "Id": 3,
+    "Login": "director",
+    "Password": "dir123",
+    "FullName": "\u0414\u0438\u0440\u0435\u043A\u0442\u043E\u0440",
+    "Role": 3,
+    "DepartmentId": 0,
+    "IsActive": true,
+    "StatusText": "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"
+  },
+  {
+    "Id": 4,
+    "Login": "head_dev",
+    "Password": "head123",
+    "FullName": "\u0420\u0443\u043A\u043E\u0432\u043E\u0434\u0438\u0442\u0435\u043B\u044C \u043E\u0442\u0434\u0435\u043B\u0430_1",
+    "Role": 1,
+    "DepartmentId": 1,
+    "IsActive": true,
+    "StatusText": "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"
+  },
+  {
+    "Id": 5,
+    "Login": "emp1",
+    "Password": "emp123",
+    "FullName": "\u0421\u043E\u0442\u0440\u0443\u0434\u043D\u0438\u043A_1_1",
+    "Role": 0,
+    "DepartmentId": 1,
+    "IsActive": true,
+    "StatusText": "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"
+  },
+  {
+    "Id": 6,
+    "Login": "emp2",
+    "Password": "emp123",
+    "FullName": "\u0421\u043E\u0442\u0440\u0443\u0434\u043D\u0438\u043A_1_2",
+    "Role": 0,
+    "DepartmentId": 1,
+    "IsActive": true,
+    "StatusText": "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"
+  },
+  {
+    "Id": 7,
+    "Login": "emp3",
+    "Password": "emp123",
+    "FullName": "\u0421\u043E\u0442\u0440\u0443\u0434\u043D\u0438\u043A_2_1",
+    "Role": 0,
+    "DepartmentId": 2,
+    "IsActive": true,
+    "StatusText": "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"
+  }
+]

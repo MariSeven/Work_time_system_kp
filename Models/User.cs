@@ -17,5 +17,11 @@
         public string FullName { get; set; }
         public UserRole Role { get; set; }
         public int DepartmentId { get; set; }
+
+        // Добавь это свойство в класс User
+        public bool IsActive { get; set; } = true; // true - активен, false - заблокирован
+
+        public string StatusText => IsActive ? "Активен" : "Заблокирован";
     }
+
 }

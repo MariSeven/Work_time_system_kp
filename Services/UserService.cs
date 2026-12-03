@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 using Work_time_system.Models;
 
@@ -98,6 +99,54 @@ namespace Work_time_system.Services
             var options = new JsonSerializerOptions { WriteIndented = true };
             var json = JsonSerializer.Serialize(users, options);
             File.WriteAllText(_filePath, json);
+        }
+        // --- Новые методы для админки ---
+
+        public List<Department> GetDepartments()
+        {
+            // Берём отделы из DictionaryService (единый источник данных)
+            var dictService = new DictionaryService();
+            var departments = dictService.LoadDepartments();
+
+            // Добавляем пункт для админов/руководителей
+            departments.Insert(0, new Department { Id = 0, Name = "— Без отдела —" });
+
+            return departments;
+        }
+
+        public void AddUser(User user)
+        {
+            var users = LoadUsers();
+            user.Id = users.Count > 0 ? users.Max(u => u.Id) + 1 : 1;
+            users.Add(user);
+            SaveUsers(users);
+        }
+
+        public void UpdateUser(User updatedUser)
+        {
+            var users = LoadUsers();
+            var existingUser = users.FirstOrDefault(u => u.Id == updatedUser.Id);
+            if (existingUser != null)
+            {
+                existingUser.Login = updatedUser.Login;
+                existingUser.Password = updatedUser.Password;
+                existingUser.FullName = updatedUser.FullName;
+                existingUser.Role = updatedUser.Role;
+                existingUser.DepartmentId = updatedUser.DepartmentId;
+                existingUser.IsActive = updatedUser.IsActive;
+                SaveUsers(users);
+            }
+        }
+
+        public void DeleteUser(int userId)
+        {
+            var users = LoadUsers();
+            var userToRemove = users.FirstOrDefault(u => u.Id == userId);
+            if (userToRemove != null)
+            {
+                users.Remove(userToRemove);
+                SaveUsers(users);
+            }
         }
     }
 }

@@ -79,6 +79,8 @@ namespace Work_time_system.ViewModels
 
         private void LoadData()
         {
+            if (UserSession.CurrentUser == null) return; // ← ДОБАВИТЬ ЭТУ СТРОКУ
+
             var userId = UserSession.CurrentUser.Id;
             var records = _service.GetRecordsByUser(userId);
 

@@ -25,6 +25,7 @@ namespace Work_time_system.ViewModels
 
         private void LoadData()
         {
+            if (UserSession.CurrentUser == null) return;
             Requests.Clear();
             var currentUser = UserSession.CurrentUser;
             var list = currentUser.Role == UserRole.HR || currentUser.Role == UserRole.OrganizationHead

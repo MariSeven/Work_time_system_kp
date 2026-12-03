@@ -72,6 +72,7 @@ namespace Work_time_system.ViewModels
                 case UserRole.OrganizationHead:
                     AddMenuItem("Структура организации", "Структура организации");
                     AddMenuItem("Трудовая дисциплина", "Трудовая дисциплина");
+                    AddMenuItem("Заявки сотрудников", "Заявки сотрудников");  // ← ДОБАВЛЕНО
                     AddMenuItem("Аналитические отчёты", "Аналитические отчёты");
                     AddMenuItem("Производственный календарь", "Производственный календарь");
                     AddMenuItem("Фонд отпусков", "Фонд отпусков");
@@ -154,16 +155,16 @@ namespace Work_time_system.ViewModels
                     CurrentPage = new PlaceholderPage("Фонд отпусков", "Здесь будет информация об отпусках сотрудников.");
                     break;
                 case "Выгрузка отчётов":
-                    CurrentPage = new PlaceholderPage("Выгрузка отчётов", "Здесь можно выгрузить отчёты в Excel/PDF.");
+                    CurrentPage = new ReportsPage();
                     break;
                 case "Управление пользователями":
-                    CurrentPage = new PlaceholderPage("Управление пользователями", "Здесь можно добавлять и редактировать пользователей.");
+                    CurrentPage = new UsersManagementPage();
                     break;
                 case "Справочники":
-                    CurrentPage = new PlaceholderPage("Справочники", "Здесь будут справочники отделов, должностей и т.д.");
+                    CurrentPage = new DictionariesPage();
                     break;
                 case "Системные логи":
-                    CurrentPage = new PlaceholderPage("Системные логи", "Здесь будут логи действий пользователей в системе.");
+                    CurrentPage = new SystemLogsPage();
                     break;
                 default:
                     CurrentPage = new PlaceholderPage(page, "Страница в разработке.");

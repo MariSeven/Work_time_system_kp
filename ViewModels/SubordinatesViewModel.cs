@@ -40,6 +40,7 @@ namespace Work_time_system.ViewModels
 
         private void LoadData()
         {
+            if (UserSession.CurrentUser == null) return;
             var currentUser = UserSession.CurrentUser;
             var employees = _service.GetEmployeesByDepartment(currentUser.DepartmentId);
 
