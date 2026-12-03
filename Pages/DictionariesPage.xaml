@@ -17,8 +17,6 @@
         </Grid.RowDefinitions>
 
         <TextBlock Grid.Row="0" Text="Справочники" FontSize="24" FontWeight="Bold" Foreground="#333333"/>
-
-        <!-- Блок управления отделами -->
         <Border Grid.Row="2" Background="#F8F9FA" Padding="15" CornerRadius="5">
             <StackPanel>
                 <TextBlock Text="Управление отделами" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
@@ -34,8 +32,6 @@
                 </StackPanel>
             </StackPanel>
         </Border>
-
-        <!-- Таблица отделов -->
         <Border Grid.Row="4" Background="White" BorderBrush="#EEEEEE" BorderThickness="1" CornerRadius="5">
             <DataGrid ItemsSource="{Binding Departments}" SelectedItem="{Binding SelectedDept}"
                       AutoGenerateColumns="False" HeadersVisibility="Column" 

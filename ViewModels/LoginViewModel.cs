@@ -9,6 +9,11 @@ using Work_time_system.Views;
 
 namespace Work_time_system.ViewModels
 {
+    /// <summary>
+    /// ViewModel окна авторизации.
+    /// Выполняет проверку учётных данных, управление отображением ошибки
+    /// и переход в главный интерфейс при успешном входе.
+    /// </summary>
     public class LoginViewModel : ViewModelBase
     {
         private readonly UserService _userService;
@@ -16,50 +21,35 @@ namespace Work_time_system.ViewModels
         private string _password;
         private string _errorMessage;
         private bool _isErrorVisible;
-        private bool _suppressHideError;  // ← НОВЫЙ ФЛАГ
+        private bool _suppressHideError;
 
+        /// <summary>
+        /// Событие запроса очистки поля пароля (PasswordBox не поддерживает Binding).
+        /// </summary>
         public event Action ClearPasswordRequested;
 
         public string Login
         {
             get => _login;
-            set
-            {
-                _login = value;
-                OnPropertyChanged();
-                HideError();
-            }
+            set { _login = value; OnPropertyChanged(); HideError(); }
         }
 
         public string Password
         {
             get => _password;
-            set
-            {
-                _password = value;
-                OnPropertyChanged();
-                HideError();
-            }
+            set { _password = value; OnPropertyChanged(); HideError(); }
         }
 
         public string ErrorMessage
         {
             get => _errorMessage;
-            set
-            {
-                _errorMessage = value;
-                OnPropertyChanged();
-            }
+            set { _errorMessage = value; OnPropertyChanged(); }
         }
 
         public bool IsErrorVisible
         {
             get => _isErrorVisible;
-            set
-            {
-                _isErrorVisible = value;
-                OnPropertyChanged();
-            }
+            set { _isErrorVisible = value; OnPropertyChanged(); }
         }
 
         public ICommand LoginCommand { get; }
@@ -72,9 +62,12 @@ namespace Work_time_system.ViewModels
             ErrorMessage = string.Empty;
         }
 
+        /// <summary>
+        /// Скрывает сообщение об ошибке, если оно отображается.
+        /// Не выполняется, если установлен флаг подавления (при программной очистке полей).
+        /// </summary>
         private void HideError()
         {
-            // Если флаг установлен — не скрываем ошибку
             if (_suppressHideError) return;
 
             if (IsErrorVisible)
@@ -84,33 +77,36 @@ namespace Work_time_system.ViewModels
             }
         }
 
+        /// <summary>
+        /// Выполняет проверку учётных данных и вход в систему.
+        /// При успехе — создаёт сессию пользователя, записывает лог и открывает главное окно.
+        /// При неудаче — отображает сообщение об ошибке и очищает поля ввода.
+        /// </summary>
         private void ExecuteLogin(object parameter)
         {
             var users = _userService.LoadUsers();
-            var user = users.FirstOrDefault(u => u.Login == Login && u.Password == Password && u.IsActive);
+            var user = users.FirstOrDefault(u =>
+                u.Login == Login && u.Password == Password && u.IsActive);
 
             if (user != null)
             {
-                // Сохраняем пользователя в сессию
-                Services.UserSession.CurrentUser = user;
+                UserSession.CurrentUser = user;
 
-                // Открываем главное окно
-                var mainWindow = new Views.MainWindow();
-                mainWindow.Show();
-
-                // Закрываем окно авторизации (находим его через Application.Current.Windows)
-                var loginWindow = System.Windows.Application.Current.Windows
-                    .Cast<Window>()
-                    .FirstOrDefault(w => w is LoginView);
-                loginWindow?.Close();
-                // Внутри if (user != null), перед открытием главного окна:
-                var logService = new Services.LogService();
-                logService.AddLog(new Models.SystemLog
+                var logService = new LogService();
+                logService.AddLog(new SystemLog
                 {
                     UserLogin = user.Login,
                     Action = "Вход в систему",
                     Details = $"Успешная авторизация. Роль: {user.Role}"
                 });
+
+                var mainWindow = new MainWindow();
+                mainWindow.Show();
+
+                var loginWindow = Application.Current.Windows
+                    .Cast<Window>()
+                    .FirstOrDefault(w => w is LoginView);
+                loginWindow?.Close();
             }
             else
             {

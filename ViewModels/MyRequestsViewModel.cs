@@ -8,6 +8,11 @@ using Work_time_system.Services;
 
 namespace Work_time_system.ViewModels
 {
+    /// <summary>
+    /// ViewModel страницы "Мои заявки".
+    /// Позволяет сотруднику подать заявку на отпуск, больничный или отгул
+    /// и просматривать историю своих заявок со статусами.
+    /// </summary>
     public class MyRequestsViewModel : ViewModelBase
     {
         private readonly RequestService _service;
@@ -15,6 +20,10 @@ namespace Work_time_system.ViewModels
         private DateTime _startDate = DateTime.Today;
         private DateTime _endDate = DateTime.Today;
         private string _comment;
+
+        private bool _isVacation = true;
+        private bool _isSickLeave;
+        private bool _isDayOff;
 
         public ObservableCollection<Request> MyRequests { get; }
         public ICommand SubmitCommand { get; }
@@ -43,6 +52,24 @@ namespace Work_time_system.ViewModels
             set { _comment = value; OnPropertyChanged(); }
         }
 
+        public bool IsVacation
+        {
+            get => _isVacation;
+            set { _isVacation = value; OnPropertyChanged(); if (value) SelectedType = RequestType.Vacation; }
+        }
+
+        public bool IsSickLeave
+        {
+            get => _isSickLeave;
+            set { _isSickLeave = value; OnPropertyChanged(); if (value) SelectedType = RequestType.SickLeave; }
+        }
+
+        public bool IsDayOff
+        {
+            get => _isDayOff;
+            set { _isDayOff = value; OnPropertyChanged(); if (value) SelectedType = RequestType.DayOff; }
+        }
+
         public MyRequestsViewModel()
         {
             _service = new RequestService();
@@ -54,16 +81,22 @@ namespace Work_time_system.ViewModels
         private void LoadData()
         {
             if (UserSession.CurrentUser == null) return;
+
             MyRequests.Clear();
             foreach (var req in _service.GetMyRequests(UserSession.CurrentUser.Id))
                 MyRequests.Add(req);
         }
 
+        /// <summary>
+        /// Создаёт и отправляет новую заявку.
+        /// Выполняет проверку корректности диапазона дат.
+        /// </summary>
         private void SubmitRequest(object parameter)
         {
             if (EndDate < StartDate)
             {
-                MessageBox.Show("Дата окончания не может быть раньше даты начала!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Дата окончания не может быть раньше даты начала!",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -82,26 +115,6 @@ namespace Work_time_system.ViewModels
             Comment = string.Empty;
             LoadData();
             MessageBox.Show("Заявка успешно отправлена!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
-        }
-        // Добавь эти свойства в класс MyRequestsViewModel
-        private bool _isVacation = true;
-        private bool _isSickLeave;
-        private bool _isDayOff;
-
-        public bool IsVacation
-        {
-            get => _isVacation;
-            set { _isVacation = value; OnPropertyChanged(); if (value) SelectedType = RequestType.Vacation; }
-        }
-        public bool IsSickLeave
-        {
-            get => _isSickLeave;
-            set { _isSickLeave = value; OnPropertyChanged(); if (value) SelectedType = RequestType.SickLeave; }
-        }
-        public bool IsDayOff
-        {
-            get => _isDayOff;
-            set { _isDayOff = value; OnPropertyChanged(); if (value) SelectedType = RequestType.DayOff; }
         }
     }
 }

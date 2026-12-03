@@ -1,14 +1,16 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Input;
 using Microsoft.Win32;
 using Work_time_system.Commands;
-using Work_time_system.Models;
 using Work_time_system.Services;
 
 namespace Work_time_system.ViewModels
 {
+    /// <summary>
+    /// ViewModel страницы формирования отчётов.
+    /// Предоставляет команды генерации файлов Excel:
+    /// табель учёта рабочего времени, отчёт по переработкам, график отпусков.
+    /// </summary>
     public class ReportsViewModel : ViewModelBase
     {
         private readonly ReportService _reportService;
@@ -32,6 +34,9 @@ namespace Work_time_system.ViewModels
             GenerateVacationCommand = new RelayCommand(GenerateVacation);
         }
 
+        /// <summary>
+        /// Формирует и сохраняет файл табеля учёта рабочего времени.
+        /// </summary>
         private void GenerateTimesheet(object parameter)
         {
             var records = _timeService.LoadRecords();
@@ -46,10 +51,14 @@ namespace Work_time_system.ViewModels
             if (dialog.ShowDialog() == true)
             {
                 _reportService.GenerateTimesheetReport(records, users, dialog.FileName);
-                MessageBox.Show("Табель успешно сформирован!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Табель успешно сформирован!",
+                    "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
+        /// <summary>
+        /// Формирует и сохраняет файл отчёта по переработкам.
+        /// </summary>
         private void GenerateOvertime(object parameter)
         {
             var records = _timeService.LoadRecords();
@@ -64,10 +73,14 @@ namespace Work_time_system.ViewModels
             if (dialog.ShowDialog() == true)
             {
                 _reportService.GenerateOvertimeReport(records, users, dialog.FileName);
-                MessageBox.Show("Отчёт по переработкам сформирован!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Отчёт по переработкам сформирован!",
+                    "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
+        /// <summary>
+        /// Формирует и сохраняет файл графика отпусков.
+        /// </summary>
         private void GenerateVacation(object parameter)
         {
             var requests = _requestService.LoadRequests();
@@ -82,7 +95,8 @@ namespace Work_time_system.ViewModels
             if (dialog.ShowDialog() == true)
             {
                 _reportService.GenerateVacationSchedule(requests, users, dialog.FileName);
-                MessageBox.Show("График отпусков сформирован!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("График отпусков сформирован!",
+                    "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
     }

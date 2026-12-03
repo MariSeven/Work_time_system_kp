@@ -6,6 +6,10 @@ using Work_time_system.Models;
 
 namespace Work_time_system.Services
 {
+    /// <summary>
+    /// Сервис управления справочниками системы.
+    /// Ведёт список отделов организации в файле departments.json.
+    /// </summary>
     public class DictionaryService
     {
         private readonly string _deptFilePath = "departments.json";
@@ -14,7 +18,6 @@ namespace Work_time_system.Services
         {
             if (!File.Exists(_deptFilePath))
             {
-                // Создаем дефолтные отделы, если файла нет
                 var defaults = new List<Department>
                 {
                     new Department { Id = 1, Name = "Отдел разработки" },
@@ -32,6 +35,9 @@ namespace Work_time_system.Services
             File.WriteAllText(_deptFilePath, JsonSerializer.Serialize(departments, options));
         }
 
+        /// <summary>
+        /// Добавляет новый отдел в справочник.
+        /// </summary>
         public void AddDepartment(string name)
         {
             var list = LoadDepartments();
@@ -40,6 +46,9 @@ namespace Work_time_system.Services
             SaveDepartments(list);
         }
 
+        /// <summary>
+        /// Удаляет отдел из справочника.
+        /// </summary>
         public void DeleteDepartment(int id)
         {
             var list = LoadDepartments();

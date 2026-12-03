@@ -2,20 +2,29 @@
 
 namespace Work_time_system.Models
 {
+    /// <summary>
+    /// Типы заявок на отсутствие.
+    /// </summary>
     public enum RequestType
     {
-        Vacation,   // Отпуск
-        SickLeave,  // Больничный
-        DayOff      // Отгул
+        Vacation,
+        SickLeave,
+        DayOff
     }
 
+    /// <summary>
+    /// Статусы рассмотрения заявок.
+    /// </summary>
     public enum RequestStatus
     {
-        Pending,    // На рассмотрении
-        Approved,   // Одобрена
-        Rejected    // Отклонена
+        Pending,
+        Approved,
+        Rejected
     }
 
+    /// <summary>
+    /// Заявка сотрудника на отпуск, больничный или отгул.
+    /// </summary>
     public class Request
     {
         public int Id { get; set; }

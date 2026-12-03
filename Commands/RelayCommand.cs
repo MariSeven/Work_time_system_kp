@@ -3,6 +3,10 @@ using System.Windows.Input;
 
 namespace Work_time_system.Commands
 {
+    /// <summary>
+    /// Универсальная реализация интерфейса ICommand.
+    /// Позволяет привязывать команды из ViewModel к элементам управления View.
+    /// </summary>
     public class RelayCommand : ICommand
     {
         private readonly Action<object> _execute;

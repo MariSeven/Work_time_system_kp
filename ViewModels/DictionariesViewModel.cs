@@ -7,6 +7,10 @@ using Work_time_system.Services;
 
 namespace Work_time_system.ViewModels
 {
+    /// <summary>
+    /// ViewModel страницы справочников (для администратора).
+    /// Позволяет добавлять и удалять отделы организации.
+    /// </summary>
     public class DictionariesViewModel : ViewModelBase
     {
         private readonly DictionaryService _service;
@@ -41,9 +45,13 @@ namespace Work_time_system.ViewModels
         private void LoadData()
         {
             Departments.Clear();
-            foreach (var d in _service.LoadDepartments()) Departments.Add(d);
+            foreach (var d in _service.LoadDepartments())
+                Departments.Add(d);
         }
 
+        /// <summary>
+        /// Добавляет новый отдел в справочник.
+        /// </summary>
         private void AddDept(object p)
         {
             if (string.IsNullOrWhiteSpace(NewDeptName)) return;
@@ -52,10 +60,17 @@ namespace Work_time_system.ViewModels
             LoadData();
         }
 
+        /// <summary>
+        /// Удаляет выбранный отдел из справочника.
+        /// </summary>
         private void DeleteDept(object p)
         {
             if (SelectedDept == null) return;
-            var res = MessageBox.Show($"Удалить отдел '{SelectedDept.Name}'?", "Подтверждение", MessageBoxButton.YesNo);
+
+            var res = MessageBox.Show(
+                $"Удалить отдел '{SelectedDept.Name}'?",
+                "Подтверждение", MessageBoxButton.YesNo);
+
             if (res == MessageBoxResult.Yes)
             {
                 _service.DeleteDepartment(SelectedDept.Id);

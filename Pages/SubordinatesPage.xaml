@@ -16,11 +16,8 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Заголовок -->
         <TextBlock Grid.Row="0" Text="Список подчинённых" FontSize="24" FontWeight="Bold" 
                    Foreground="#333333"/>
-
-        <!-- Поиск -->
         <TextBox Grid.Row="2" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
                  FontSize="14" Padding="10" BorderBrush="#CCCCCC" BorderThickness="1"
                  Width="300" HorizontalAlignment="Left">
@@ -43,7 +40,6 @@
             </TextBox.Style>
         </TextBox>
 
-        <!-- Таблица сотрудников -->
         <Border Grid.Row="4" Background="White" BorderBrush="#EEEEEE" BorderThickness="1" CornerRadius="5">
             <DataGrid ItemsSource="{Binding FilteredEmployees}" AutoGenerateColumns="False" 
                       HeadersVisibility="Column" GridLinesVisibility="Horizontal" 

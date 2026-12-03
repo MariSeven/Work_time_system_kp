@@ -2,6 +2,10 @@
 
 namespace Work_time_system.Models
 {
+    /// <summary>
+    /// Запись учёта рабочего времени сотрудника.
+    /// Хранит время начала/окончания работы и перерыва.
+    /// </summary>
     public class TimeRecord
     {
         public int Id { get; set; }
@@ -12,6 +16,6 @@ namespace Work_time_system.Models
         public DateTime? BreakStart { get; set; }
         public DateTime? BreakEnd { get; set; }
         public double HoursWorked { get; set; }
-        public string Status { get; set; }  // "Работа", "Перерыв", "Завершено"
+        public string Status { get; set; }
     }
 }

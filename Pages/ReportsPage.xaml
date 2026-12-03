@@ -19,7 +19,7 @@
         <StackPanel Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center">
             <TextBlock Text="Выберите тип отчёта для выгрузки в Excel:" FontSize="16" Foreground="#666666" Margin="0,0,0,30" HorizontalAlignment="Center"/>
 
-            <Button Content="📊 Табель учёта рабочего времени (Т-12/Т-13)" Width="400" Height="60" Margin="0,10"
+            <Button Content="Табель учёта рабочего времени" Width="400" Height="60" Margin="0,10"
                     Background="#0078D7" Foreground="White" FontSize="16" FontWeight="Bold"
                     Command="{Binding GenerateTimesheetCommand}" Cursor="Hand" BorderThickness="0">
                 <Button.Style>
@@ -42,8 +42,8 @@
                 </Button.Style>
             </Button>
 
-            <Button Content="⏰ Отчёт по переработкам" Width="400" Height="60" Margin="0,10"
-                    Background="#28A745" Foreground="White" FontSize="16" FontWeight="Bold"
+            <Button Content="Отчёт по переработкам" Width="400" Height="60" Margin="0,10"
+                    Background="#0078D7" Foreground="White" FontSize="16" FontWeight="Bold"
                     Command="{Binding GenerateOvertimeCommand}" Cursor="Hand" BorderThickness="0">
                 <Button.Style>
                     <Style TargetType="Button">
@@ -58,15 +58,15 @@
                         </Setter>
                         <Style.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#218838"/>
+                                <Setter Property="Background" Value="Blue"/>
                             </Trigger>
                         </Style.Triggers>
                     </Style>
                 </Button.Style>
             </Button>
 
-            <Button Content="🏖️ График отпусков" Width="400" Height="60" Margin="0,10"
-                    Background="#FFC107" Foreground="Black" FontSize="16" FontWeight="Bold"
+            <Button Content="График отпусков" Width="400" Height="60" Margin="0,10"
+                    Background="#0078D7" Foreground="White" FontSize="16" FontWeight="Bold"
                     Command="{Binding GenerateVacationCommand}" Cursor="Hand" BorderThickness="0">
                 <Button.Style>
                     <Style TargetType="Button">
@@ -81,7 +81,7 @@
                         </Setter>
                         <Style.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#E0A800"/>
+                                <Setter Property="Background" Value="Blue"/>
                             </Trigger>
                         </Style.Triggers>
                     </Style>

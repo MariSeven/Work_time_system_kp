@@ -2,9 +2,12 @@
 
 namespace Work_time_system.Services
 {
+    /// <summary>
+    /// Глобальная сессия текущего пользователя.
+    /// Хранит данные авторизованного пользователя на время работы приложения.
+    /// </summary>
     public static class UserSession
     {
-        // Здесь будет храниться пользователь, который успешно вошел
         public static User CurrentUser { get; set; }
     }
 }

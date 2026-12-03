@@ -8,6 +8,10 @@ using Work_time_system.Views;
 
 namespace Work_time_system.ViewModels
 {
+    /// <summary>
+    /// ViewModel страницы управления пользователями (для администратора).
+    /// Позволяет добавлять, редактировать и удалять учётные записи.
+    /// </summary>
     public class UsersManagementViewModel : ViewModelBase
     {
         private readonly UserService _service;
@@ -40,9 +44,7 @@ namespace Work_time_system.ViewModels
         {
             Users.Clear();
             foreach (var user in _service.LoadUsers())
-            {
                 Users.Add(user);
-            }
         }
 
         private void AddUser(object parameter)
@@ -50,9 +52,7 @@ namespace Work_time_system.ViewModels
             var window = new AddEditUserWindow();
             window.Owner = Application.Current.MainWindow;
             if (window.ShowDialog() == true)
-            {
                 LoadData();
-            }
         }
 
         private void EditUser(object parameter)
@@ -62,16 +62,18 @@ namespace Work_time_system.ViewModels
             var window = new AddEditUserWindow(SelectedUser);
             window.Owner = Application.Current.MainWindow;
             if (window.ShowDialog() == true)
-            {
                 LoadData();
-            }
         }
 
+        /// <summary>
+        /// Удаляет выбранного пользователя после подтверждения действия.
+        /// </summary>
         private void DeleteUser(object parameter)
         {
             if (SelectedUser == null) return;
 
-            var result = MessageBox.Show($"Вы уверены, что хотите удалить пользователя {SelectedUser.FullName}?",
+            var result = MessageBox.Show(
+                $"Вы уверены, что хотите удалить пользователя {SelectedUser.FullName}?",
                 "Удаление", MessageBoxButton.YesNo, MessageBoxImage.Warning);
 
             if (result == MessageBoxResult.Yes)

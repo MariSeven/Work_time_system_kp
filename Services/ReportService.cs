@@ -6,14 +6,24 @@ using Work_time_system.Models;
 
 namespace Work_time_system.Services
 {
+    /// <summary>
+    /// Сервис формирования отчётных документов.
+    /// Генерирует файлы Excel (xlsx) с табелями, отчётами по переработкам
+    /// и графиками отпусков с использованием библиотеки ClosedXML.
+    /// </summary>
     public class ReportService
     {
+        /// <summary>
+        /// Формирует сводный табель учёта рабочего времени (форма Т-12/Т-13).
+        /// </summary>
+        /// <param name="records">Записи учёта времени всех сотрудников.</param>
+        /// <param name="users">Список пользователей системы.</param>
+        /// <param name="filePath">Путь для сохранения файла отчёта.</param>
         public void GenerateTimesheetReport(List<TimeRecord> records, List<User> users, string filePath)
         {
             using var workbook = new XLWorkbook();
             var worksheet = workbook.Worksheets.Add("Табель учёта рабочего времени");
 
-            // Заголовок
             worksheet.Cell(1, 1).Value = "ТАБЕЛЬ УЧЁТА РАБОЧЕГО ВРЕМЕНИ";
             worksheet.Cell(1, 1).Style.Font.Bold = true;
             worksheet.Cell(1, 1).Style.Font.FontSize = 14;
@@ -22,7 +32,6 @@ namespace Work_time_system.Services
             worksheet.Cell(2, 1).Value = $"Период: {DateTime.Now:MMMM yyyy}";
             worksheet.Range(2, 1, 2, 6).Merge();
 
-            // Шапка таблицы
             var headers = new[] { "ФИО", "Должность", "Отработано дней", "Отработано часов", "Переработки", "Отсутствия" };
             for (int i = 0; i < headers.Length; i++)
             {
@@ -31,7 +40,6 @@ namespace Work_time_system.Services
                 worksheet.Cell(4, i + 1).Style.Fill.BackgroundColor = XLColor.LightGray;
             }
 
-            // Данные по сотрудникам
             int row = 5;
             foreach (var user in users)
             {
@@ -54,6 +62,10 @@ namespace Work_time_system.Services
             workbook.SaveAs(filePath);
         }
 
+        /// <summary>
+        /// Формирует отчёт по переработкам сотрудников.
+        /// Включает только сотрудников, превысивших месячную норму (160 часов).
+        /// </summary>
         public void GenerateOvertimeReport(List<TimeRecord> records, List<User> users, string filePath)
         {
             using var workbook = new XLWorkbook();
@@ -95,6 +107,9 @@ namespace Work_time_system.Services
             workbook.SaveAs(filePath);
         }
 
+        /// <summary>
+        /// Формирует график отпусков по одобренным и_pending заявкам.
+        /// </summary>
         public void GenerateVacationSchedule(List<Request> requests, List<User> users, string filePath)
         {
             using var workbook = new XLWorkbook();
@@ -114,7 +129,10 @@ namespace Work_time_system.Services
             }
 
             int row = 4;
-            var vacationRequests = requests.Where(r => r.Type == RequestType.Vacation).OrderBy(r => r.StartDate).ToList();
+            var vacationRequests = requests
+                .Where(r => r.Type == RequestType.Vacation)
+                .OrderBy(r => r.StartDate)
+                .ToList();
 
             foreach (var req in vacationRequests)
             {

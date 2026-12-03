@@ -9,6 +9,11 @@ using Work_time_system.Services;
 
 namespace Work_time_system.ViewModels
 {
+    /// <summary>
+    /// ViewModel страницы отметок времени.
+    /// Управляет кнопками начала/окончания работы и перерывов,
+    /// отображает таблицу записей и текущий статус рабочего дня.
+    /// </summary>
     public class TimeTrackingViewModel : ViewModelBase
     {
         private readonly TimeTrackingService _service;
@@ -34,7 +39,6 @@ namespace Work_time_system.ViewModels
             set { _statusMessage = value; OnPropertyChanged(); }
         }
 
-        // ✅ Теперь все булевы свойства с уведомлением UI
         public bool CanStartWork
         {
             get => _canStartWork;
@@ -77,27 +81,31 @@ namespace Work_time_system.ViewModels
             LoadData();
         }
 
+        /// <summary>
+        /// Загружает записи учёта времени текущего пользователя
+        /// и обновляет состояние кнопок в зависимости от активной сессии.
+        /// </summary>
         private void LoadData()
         {
-            if (UserSession.CurrentUser == null) return; // ← ДОБАВИТЬ ЭТУ СТРОКУ
+            if (UserSession.CurrentUser == null) return;
 
             var userId = UserSession.CurrentUser.Id;
             var records = _service.GetRecordsByUser(userId);
 
             Records.Clear();
             foreach (var record in records)
-            {
                 Records.Add(record);
-            }
 
-            // Ищем активную сессию на сегодня
             CurrentSession = records.FirstOrDefault(r =>
                 r.Date.Date == DateTime.Today.Date && r.Status != "Завершено");
 
-            // ✅ Обязательно обновляем кнопки после загрузки данных
             UpdateButtons();
         }
 
+        /// <summary>
+        /// Обновляет доступность кнопок и текст статуса
+        /// в зависимости от текущего состояния рабочей сессии.
+        /// </summary>
         private void UpdateButtons()
         {
             if (CurrentSession == null)

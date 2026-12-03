@@ -7,10 +7,17 @@ using Work_time_system.Models;
 
 namespace Work_time_system.Services
 {
+    /// <summary>
+    /// Сервис ведения журнала аудита системы.
+    /// Записывает действия пользователей в файл system_logs.json.
+    /// </summary>
     public class LogService
     {
         private readonly string _filePath = "system_logs.json";
 
+        /// <summary>
+        /// Добавляет новую запись в журнал аудита.
+        /// </summary>
         public void AddLog(SystemLog log)
         {
             var logs = LoadLogs();

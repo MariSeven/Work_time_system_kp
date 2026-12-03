@@ -6,86 +6,40 @@ using Work_time_system.Models;
 
 namespace Work_time_system.Services
 {
+    /// <summary>
+    /// Сервис управления учётными записями пользователей.
+    /// Выполняет загрузку, сохранение, добавление, редактирование и удаление пользователей.
+    /// Данные хранятся в файле users.json.
+    /// </summary>
     public class UserService
     {
         private readonly string _filePath = "users.json";
 
+        /// <summary>
+        /// Загружает список пользователей из файла.
+        /// Если файл отсутствует, создаёт набор тестовых пользователей.
+        /// </summary>
         public List<User> LoadUsers()
         {
             if (!File.Exists(_filePath))
             {
                 var defaultUsers = new List<User>
-        {
-            // 1. Системный администратор
-            new User {
-                Id = 1,
-                Login = "admin",
-                Password = "admin123",
-                FullName = "Администратор Системы",
-                Role = UserRole.Admin,
-                DepartmentId = 0
-            },
-
-            // 2. HR-специалист
-            new User {
-                Id = 2,
-                Login = "hr",
-                Password = "hr123",
-                FullName = "Отдел кадров",
-                Role = UserRole.HR,
-                DepartmentId = 0
-            },
-
-            // 3. Руководитель организации
-            new User {
-                Id = 3,
-                Login = "director",
-                Password = "dir123",
-                FullName = "Директор",
-                Role = UserRole.OrganizationHead,
-                DepartmentId = 0
-            },
-
-            // 4. Начальник отдела (Отдел разработки, DepartmentId = 1)
-            new User {
-                Id = 4,
-                Login = "head_dev",
-                Password = "head123",
-                FullName = "Руководитель отдела_1",
-                Role = UserRole.DepartmentHead,
-                DepartmentId = 1
-            },
-
-            // 5. Сотрудник отдела (Отдел разработки, DepartmentId = 1)
-            new User {
-                Id = 5,
-                Login = "emp1",
-                Password = "emp123",
-                FullName = "Сотрудник_1_1",
-                Role = UserRole.Employee,
-                DepartmentId = 1
-            },
-
-            // 6. Ещё один сотрудник того же отдела (для тестов начальника)
-            new User {
-                Id = 6,
-                Login = "emp2",
-                Password = "emp123",
-                FullName = "Сотрудник_1_2",
-                Role = UserRole.Employee,
-                DepartmentId = 1
-            },
-
-            // 7. Сотрудник другого отдела (Отдел продаж, DepartmentId = 2)
-            new User {
-                Id = 7,
-                Login = "emp3",
-                Password = "emp123",
-                FullName = "Сотрудник_2_1",
-                Role = UserRole.Employee,
-                DepartmentId = 2
-            }
-        };
+                {
+                    new User { Id = 1, Login = "admin", Password = "admin123",
+                        FullName = "Администратор Системы", Role = UserRole.Admin, DepartmentId = 0 },
+                    new User { Id = 2, Login = "hr", Password = "hr123",
+                        FullName = "Иванова Мария Сергеевна", Role = UserRole.HR, DepartmentId = 0 },
+                    new User { Id = 3, Login = "director", Password = "dir123",
+                        FullName = "Смирнов Алексей Петрович", Role = UserRole.OrganizationHead, DepartmentId = 0 },
+                    new User { Id = 4, Login = "head_dev", Password = "head123",
+                        FullName = "Кузнецов Дмитрий Игоревич", Role = UserRole.DepartmentHead, DepartmentId = 1 },
+                    new User { Id = 5, Login = "emp1", Password = "emp123",
+                        FullName = "Петров Павел Павлович", Role = UserRole.Employee, DepartmentId = 1 },
+                    new User { Id = 6, Login = "emp2", Password = "emp123",
+                        FullName = "Сидорова Анна Владимировна", Role = UserRole.Employee, DepartmentId = 1 },
+                    new User { Id = 7, Login = "emp3", Password = "emp123",
+                        FullName = "Орлов Николай Андреевич", Role = UserRole.Employee, DepartmentId = 2 }
+                };
                 SaveUsers(defaultUsers);
                 return defaultUsers;
             }
@@ -94,26 +48,30 @@ namespace Work_time_system.Services
             return JsonSerializer.Deserialize<List<User>>(json);
         }
 
+        /// <summary>
+        /// Сохраняет список пользователей в файл.
+        /// </summary>
         public void SaveUsers(List<User> users)
         {
             var options = new JsonSerializerOptions { WriteIndented = true };
             var json = JsonSerializer.Serialize(users, options);
             File.WriteAllText(_filePath, json);
         }
-        // --- Новые методы для админки ---
 
+        /// <summary>
+        /// Возвращает список отделов из справочника.
+        /// </summary>
         public List<Department> GetDepartments()
         {
-            // Берём отделы из DictionaryService (единый источник данных)
             var dictService = new DictionaryService();
             var departments = dictService.LoadDepartments();
-
-            // Добавляем пункт для админов/руководителей
-            departments.Insert(0, new Department { Id = 0, Name = "— Без отдела —" });
-
+            departments.Insert(0, new Department { Id = 0, Name = "Без отдела" });
             return departments;
         }
 
+        /// <summary>
+        /// Добавляет нового пользователя в систему.
+        /// </summary>
         public void AddUser(User user)
         {
             var users = LoadUsers();
@@ -122,6 +80,9 @@ namespace Work_time_system.Services
             SaveUsers(users);
         }
 
+        /// <summary>
+        /// Обновляет данные существующего пользователя.
+        /// </summary>
         public void UpdateUser(User updatedUser)
         {
             var users = LoadUsers();
@@ -138,6 +99,9 @@ namespace Work_time_system.Services
             }
         }
 
+        /// <summary>
+        /// Удаляет пользователя из системы.
+        /// </summary>
         public void DeleteUser(int userId)
         {
             var users = LoadUsers();

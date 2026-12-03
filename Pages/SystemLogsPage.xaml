@@ -15,7 +15,6 @@
         </Grid.RowDefinitions>
 
         <TextBlock Grid.Row="0" Text="Системные логи (Журнал аудита)" FontSize="24" FontWeight="Bold" Foreground="#333333"/>
-
         <Border Grid.Row="2" Background="White" BorderBrush="#EEEEEE" BorderThickness="1" CornerRadius="5">
             <DataGrid ItemsSource="{Binding Logs}" AutoGenerateColumns="False" 
                       HeadersVisibility="Column" GridLinesVisibility="Horizontal" 

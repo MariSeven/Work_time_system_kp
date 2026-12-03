@@ -5,6 +5,11 @@ using Work_time_system.Services;
 
 namespace Work_time_system.ViewModels
 {
+    /// <summary>
+    /// ViewModel страницы списка подчинённых.
+    /// Отображает сотрудников отдела текущего пользователя (начальника отдела)
+    /// с возможностью поиска по ФИО и должности.
+    /// </summary>
     public class SubordinatesViewModel : ViewModelBase
     {
         private readonly EmployeeService _service;
@@ -41,31 +46,32 @@ namespace Work_time_system.ViewModels
         private void LoadData()
         {
             if (UserSession.CurrentUser == null) return;
-            var currentUser = UserSession.CurrentUser;
-            var employees = _service.GetEmployeesByDepartment(currentUser.DepartmentId);
+
+            var employees = _service.GetEmployeesByDepartment(UserSession.CurrentUser.DepartmentId);
 
             _allEmployees.Clear();
             foreach (var emp in employees)
-            {
                 _allEmployees.Add(emp);
-            }
 
             FilterEmployees();
         }
 
+        /// <summary>
+        /// Фильтрует список сотрудников по введённому поисковому запросу.
+        /// Поиск выполняется по ФИО и должности без учёта регистра.
+        /// </summary>
         private void FilterEmployees()
         {
             FilteredEmployees.Clear();
 
             var filtered = string.IsNullOrEmpty(SearchText)
                 ? _allEmployees
-                : _allEmployees.Where(e => e.FullName.ToLower().Contains(SearchText.ToLower()) ||
-                                           e.Position.ToLower().Contains(SearchText.ToLower()));
+                : _allEmployees.Where(e =>
+                    e.FullName.ToLower().Contains(SearchText.ToLower()) ||
+                    e.Position.ToLower().Contains(SearchText.ToLower()));
 
             foreach (var emp in filtered)
-            {
                 FilteredEmployees.Add(emp);
-            }
         }
     }
 }

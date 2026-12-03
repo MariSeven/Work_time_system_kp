@@ -5,6 +5,10 @@ using Work_time_system.Services;
 
 namespace Work_time_system.ViewModels
 {
+    /// <summary>
+    /// ViewModel страницы системных логов (журнал аудита).
+    /// Отображает последние 100 записей действий пользователей в системе.
+    /// </summary>
     public class SystemLogsViewModel : ViewModelBase
     {
         private readonly LogService _service;
@@ -20,9 +24,11 @@ namespace Work_time_system.ViewModels
         private void LoadData()
         {
             Logs.Clear();
-            // Показываем последние 100 записей, от новых к старым
-            var logs = _service.LoadLogs().OrderByDescending(l => l.Timestamp).Take(100);
-            foreach (var log in logs) Logs.Add(log);
+            var logs = _service.LoadLogs()
+                .OrderByDescending(l => l.Timestamp)
+                .Take(100);
+            foreach (var log in logs)
+                Logs.Add(log);
         }
     }
 }

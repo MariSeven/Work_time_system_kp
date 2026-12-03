@@ -21,10 +21,8 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Заголовок -->
         <TextBlock Grid.Row="0" Text="Авторизация" FontSize="26" FontWeight="Bold" Foreground="#222222"/>
 
-        <!-- Поле Логин -->
         <TextBox Grid.Row="2" Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}"
                  FontSize="14" Padding="10" BorderBrush="#CCCCCC" BorderThickness="1">
             <TextBox.Resources>
@@ -46,12 +44,10 @@
             </TextBox.Style>
         </TextBox>
 
-        <!-- Поле Пароль -->
         <PasswordBox x:Name="PasswordBox" Grid.Row="4" FontSize="14" Padding="10"
                      BorderBrush="#CCCCCC" BorderThickness="1"
                      PasswordChanged="PasswordBox_PasswordChanged"/>
 
-        <!-- Сообщение об ошибке -->
         <TextBlock Grid.Row="5" Text="{Binding ErrorMessage}" Foreground="Red" FontSize="13"
                    HorizontalAlignment="Center" VerticalAlignment="Center">
             <TextBlock.Style>
@@ -66,7 +62,6 @@
             </TextBlock.Style>
         </TextBlock>
 
-        <!-- Кнопка Войти -->
         <Button Grid.Row="6" Content="Войти" Command="{Binding LoginCommand}"
                 Background="#0078D7" Foreground="White" FontSize="16" FontWeight="Bold"
                 Padding="10" Cursor="Hand" BorderThickness="0" Height="45">

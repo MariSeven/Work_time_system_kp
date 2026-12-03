@@ -11,6 +11,10 @@ using Work_time_system.Views;
 
 namespace Work_time_system.ViewModels
 {
+    /// <summary>
+    /// ViewModel главного окна (личного кабинета).
+    /// Формирует ролевое навигационное меню и управляет переключением страниц.
+    /// </summary>
     public class MainViewModel : ViewModelBase
     {
         private string _pageTitle = "Главная";
@@ -36,11 +40,12 @@ namespace Work_time_system.ViewModels
         {
             MenuItems = new ObservableCollection<MenuItemModel>();
             BuildMenu();
-
-            // По умолчанию показываем главную страницу
             Navigate("Главная");
         }
 
+        /// <summary>
+        /// Формирует пункты навигационного меню в зависимости от роли пользователя.
+        /// </summary>
         private void BuildMenu()
         {
             MenuItems.Clear();
@@ -72,7 +77,7 @@ namespace Work_time_system.ViewModels
                 case UserRole.OrganizationHead:
                     AddMenuItem("Структура организации", "Структура организации");
                     AddMenuItem("Трудовая дисциплина", "Трудовая дисциплина");
-                    AddMenuItem("Заявки сотрудников", "Заявки сотрудников");  // ← ДОБАВЛЕНО
+                    AddMenuItem("Заявки сотрудников", "Заявки сотрудников");
                     AddMenuItem("Аналитические отчёты", "Аналитические отчёты");
                     AddMenuItem("Производственный календарь", "Производственный календарь");
                     AddMenuItem("Фонд отпусков", "Фонд отпусков");
@@ -104,11 +109,13 @@ namespace Work_time_system.ViewModels
             });
         }
 
+        /// <summary>
+        /// Переключает отображаемую страницу в зависимости от выбранного пункта меню.
+        /// </summary>
         private void Navigate(string page)
         {
             PageTitle = page;
 
-            // Здесь создаём нужную страницу в зависимости от названия
             switch (page)
             {
                 case "Главная":
@@ -117,42 +124,14 @@ namespace Work_time_system.ViewModels
                 case "Отметки времени":
                     CurrentPage = new TimeTrackingPage();
                     break;
-                case "Мой график":
-                    CurrentPage = new PlaceholderPage("Мой график", "Здесь будет отображаться ваш график работы на месяц.");
-                    break;
                 case "Мои заявки":
                     CurrentPage = new MyRequestsPage();
                     break;
-
                 case "Заявки сотрудников":
                     CurrentPage = new ApproveRequestsPage();
                     break;
-                case "История часов":
-                    CurrentPage = new PlaceholderPage("История часов", "Здесь будет статистика отработанных часов по месяцам.");
-                    break;
                 case "Список подчинённых":
                     CurrentPage = new SubordinatesPage();
-                    break;
-                case "Табели отдела":
-                    CurrentPage = new PlaceholderPage("Табели отдела", "Здесь будут табели учёта рабочего времени отдела.");
-                    break;
-                case "Отчёт по отделу":
-                    CurrentPage = new PlaceholderPage("Отчёт по отделу", "Здесь будет сводный отчёт по отделу.");
-                    break;
-                case "Структура организации":
-                    CurrentPage = new PlaceholderPage("Структура организации", "Здесь будет дерево отделов и сотрудников.");
-                    break;
-                case "Трудовая дисциплина":
-                    CurrentPage = new PlaceholderPage("Трудовая дисциплина", "Здесь будут данные о нарушениях дисциплины.");
-                    break;
-                case "Аналитические отчёты":
-                    CurrentPage = new PlaceholderPage("Аналитические отчёты", "Здесь будут графики и аналитика по компании.");
-                    break;
-                case "Производственный календарь":
-                    CurrentPage = new PlaceholderPage("Производственный календарь", "Здесь будет календарь рабочих и выходных дней.");
-                    break;
-                case "Фонд отпусков":
-                    CurrentPage = new PlaceholderPage("Фонд отпусков", "Здесь будет информация об отпусках сотрудников.");
                     break;
                 case "Выгрузка отчётов":
                     CurrentPage = new ReportsPage();
@@ -167,11 +146,14 @@ namespace Work_time_system.ViewModels
                     CurrentPage = new SystemLogsPage();
                     break;
                 default:
-                    CurrentPage = new PlaceholderPage(page, "Страница в разработке.");
+                    CurrentPage = new PlaceholderPage(page, "Раздел находится в разработке.");
                     break;
             }
         }
 
+        /// <summary>
+        /// Выполняет выход из системы: очищает сессию и возвращает на экран авторизации.
+        /// </summary>
         private void Logout(object parameter)
         {
             UserSession.CurrentUser = null;

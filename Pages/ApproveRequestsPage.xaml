@@ -33,8 +33,6 @@
                         </DataGridTextColumn.Binding>
                     </DataGridTextColumn>
                     <DataGridTextColumn Header="Комментарий" Width="*" Binding="{Binding Comment}"/>
-
-                    <!-- Кнопки действий -->
                     <DataGridTemplateColumn Header="Действия" Width="200">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>

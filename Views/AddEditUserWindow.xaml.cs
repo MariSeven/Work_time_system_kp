@@ -5,13 +5,21 @@ using Work_time_system.Services;
 
 namespace Work_time_system.Views
 {
+    /// <summary>
+    /// Модальное окно добавления и редактирования учётной записи пользователя.
+    /// Используется администратором для создания новых пользователей,
+    /// изменения их ролей, привязки к отделам и блокировки.
+    /// </summary>
     public partial class AddEditUserWindow : Window
     {
         private User _user;
         private bool _isNew;
         private readonly UserService _userService = new UserService();
 
-        // Конструктор для редактирования
+        /// <summary>
+        /// Конструктор для редактирования существующего пользователя.
+        /// </summary>
+        /// <param name="user">Объект пользователя, данные которого будут отредактированы.</param>
         public AddEditUserWindow(User user)
         {
             InitializeComponent();
@@ -21,7 +29,10 @@ namespace Work_time_system.Views
             LoadData();
         }
 
-        // Конструктор для создания нового
+        /// <summary>
+        /// Конструктор для создания нового пользователя.
+        /// Инициализирует пустой объект с флагом активности.
+        /// </summary>
         public AddEditUserWindow()
         {
             InitializeComponent();
@@ -31,6 +42,10 @@ namespace Work_time_system.Views
             LoadData();
         }
 
+        /// <summary>
+        /// Заполняет элементы управления данными пользователя:
+        /// ФИО, логин, пароль, роль, отдел и статус активности.
+        /// </summary>
         private void LoadData()
         {
             TxtFullName.Text = _user.FullName;
@@ -38,23 +53,24 @@ namespace Work_time_system.Views
             TxtPassword.Text = _user.Password;
             ChkIsActive.IsChecked = _user.IsActive;
 
-            // Заполняем роли
             CmbRole.ItemsSource = System.Enum.GetValues(typeof(UserRole)).Cast<UserRole>();
             CmbRole.SelectedItem = _user.Role;
 
-            // Заполняем отделы из DictionaryService (тот же источник, что и в справочниках)
-            var dictService = new Services.DictionaryService();
-            var departments = dictService.LoadDepartments();
-
-            // Добавляем пункт "Без отдела" для админов/руководителей
-            departments.Insert(0, new Models.Department { Id = 0, Name = "— Без отдела —" });
-
+            var departments = _userService.GetDepartments();
             CmbDepartment.ItemsSource = departments;
             CmbDepartment.DisplayMemberPath = "Name";
             CmbDepartment.SelectedValuePath = "Id";
             CmbDepartment.SelectedValue = _user.DepartmentId;
         }
 
+        /// <summary>
+        /// Обработчик нажатия кнопки "Сохранить".
+        /// Считывает данные из элементов управления, обновляет объект пользователя
+        /// и сохраняет изменения через UserService.
+        /// Возвращает DialogResult = true для уведомления вызывающей стороны об успехе.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события.</param>
         private void BtnSave_Click(object sender, RoutedEventArgs e)
         {
             _user.FullName = TxtFullName.Text;
@@ -73,6 +89,12 @@ namespace Work_time_system.Views
             Close();
         }
 
+        /// <summary>
+        /// Обработчик нажатия кнопки "Отмена".
+        /// Закрывает окно без сохранения изменений.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события.</param>
         private void BtnCancel_Click(object sender, RoutedEventArgs e)
         {
             DialogResult = false;
